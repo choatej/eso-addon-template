@@ -2,6 +2,7 @@
 
 Guidance for Claude Code sessions in this repository. Read this first, then
 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
+[docs/CI_AND_RELEASES.md](docs/CI_AND_RELEASES.md) says how CI and releasing work and
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) sets up a machine.
 
 ## What this is
