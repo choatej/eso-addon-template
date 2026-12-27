@@ -1,0 +1,7 @@
+describe("/myaddon", function()
+    it("greets the character", function()
+        local game = ESO.load()
+        game.run()
+        eq(game.chat, { "MyAddon: hello, Tester." })
+    end)
+end)

@@ -1,0 +1,11 @@
+## Title: MyAddon
+## Description: Describe the add-on here.
+# x-release-please-start-version
+## Version: 0.1.0
+# x-release-please-end
+## AddOnVersion: 100
+## APIVersion: 101051
+## SavedVariables: MyAddonData
+
+Logic.lua
+MyAddon.lua

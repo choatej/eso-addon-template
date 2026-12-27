@@ -14,6 +14,11 @@ tasks:
     cmds:
       - tools/dev-setup.sh
 
+  deploy:
+    desc: Copy the add-on into the game's AddOns folder (task deploy -- --dry-run to preview)
+    cmds:
+      - tools/deploy.sh {{.CLI_ARGS}}
+
   format:
     desc: Format all Lua files
     cmds:
@@ -28,6 +33,12 @@ tasks:
     desc: Lint all Lua files
     cmds:
       - luacheck .
+
+  test:
+    desc: Run the offline Lua tests (optionally filter by spec name, e.g. task test -- layout)
+    cmds:
+      - luajit tests/lua/run.lua {{.CLI_ARGS}}
+      - lua5.1 tests/lua/run.lua {{.CLI_ARGS}}
 
   python:check:
     desc: Python format check, lint, type check and tests (needs uv)
@@ -54,10 +65,23 @@ tasks:
     cmds:
       - python3 tools/scripts/check_hygiene.py --prs
 
+  api:check:
+    desc: Check the add-on's game names against the API documentation (skips when it is not there)
+    cmds:
+      - python3 tools/scripts/check_api_names.py
+
+  package:
+    desc: Build the add-on zip into dist/
+    cmds:
+      - python3 tools/scripts/build_packages.py
+
   check:
     desc: Everything CI runs, except Markdown
     cmds:
       - task: format:check
       - task: lint
+      - task: test
       - task: python:check
       - task: hygiene
+      - task: api:check
+      - task: package
