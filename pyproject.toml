@@ -1,0 +1,3 @@
+# The uv workspace: one lock file and one environment for every Python project here.
+[tool.uv.workspace]
+members = ["tools"]

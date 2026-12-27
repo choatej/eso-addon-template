@@ -1,0 +1,63 @@
+version: "3"
+
+# Developer tasks. Requires: task, luajit, lua5.1, stylua, luacheck, uv (see docs/DEVELOPMENT.md).
+
+tasks:
+  default:
+    desc: List the available tasks
+    cmds:
+      - task --list
+    silent: true
+
+  setup:
+    desc: Check the development environment
+    cmds:
+      - tools/dev-setup.sh
+
+  format:
+    desc: Format all Lua files
+    cmds:
+      - stylua .
+
+  format:check:
+    desc: Check Lua formatting without changing files
+    cmds:
+      - stylua --check .
+
+  lint:
+    desc: Lint all Lua files
+    cmds:
+      - luacheck .
+
+  python:check:
+    desc: Python format check, lint, type check and tests (needs uv)
+    dir: tools
+    cmds:
+      - uv run black --check .
+      - uv run ruff check
+      - uv run pyrefly check
+      - uv run pytest
+
+  markdown:check:
+    desc: Lint Markdown and check links between files (needs Node and lychee)
+    cmds:
+      - npx --yes markdownlint-cli2@0.24.2 '**/*.md'
+      - lychee --no-progress '**/*.md'
+
+  hygiene:
+    desc: Repository hygiene (no personal data, manifests)
+    cmds:
+      - python3 tools/scripts/check_hygiene.py
+
+  hygiene:prs:
+    desc: Compare the plan's pull request rows with GitHub (needs a logged-in gh; not run in CI)
+    cmds:
+      - python3 tools/scripts/check_hygiene.py --prs
+
+  check:
+    desc: Everything CI runs, except Markdown
+    cmds:
+      - task: format:check
+      - task: lint
+      - task: python:check
+      - task: hygiene
