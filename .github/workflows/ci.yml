@@ -85,10 +85,8 @@ jobs:
       - run: luacheck .
       # Both interpreters: they differ, and the game runs stock Lua 5.1.
       - name: Offline specs (LuaJIT)
-        if: hashFiles('tests/lua/run.lua') != ''
         run: luajit tests/lua/run.lua
       - name: Offline specs (Lua 5.1)
-        if: hashFiles('tests/lua/run.lua') != ''
         run: lua5.1 tests/lua/run.lua
 
   python:
@@ -125,13 +123,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - if: hashFiles('tools/scripts/build_packages.py') != ''
-        run: python3 tools/scripts/build_packages.py
+      - run: python3 tools/scripts/build_packages.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: packages
           path: dist/*.zip
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 7
 
   markdown:

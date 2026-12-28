@@ -1,7 +1,7 @@
 # CLAUDE.md
 
 Guidance for Claude Code sessions in this repository. Read this first, then
-[docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [docs/PROJECT_PLAN.md](docs/PROJECT_PLAN.md).
 [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) sets up a machine.
 
 ## What this is
